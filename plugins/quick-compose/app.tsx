@@ -10,6 +10,7 @@ import {
   type NewThreadRequest,
 } from "@get-bb/plugin-sdk/app";
 import type { quickComposeRpcContract } from "./server";
+import { useBrowserDimmingModal } from "@/hooks/useBrowserDimmingModal";
 import {
   quickCompose,
   useQuickComposeState,
@@ -63,6 +64,10 @@ function QuickComposeWindow({
   children: ReactNode;
 }) {
   const windowRef = useRef<HTMLElement>(null);
+
+  // Browser tabs are native views that paint above all of BB's HTML, so BB has
+  // to hide them while the window is open.
+  useBrowserDimmingModal(visible);
 
   useEffect(() => {
     if (!visible) return;
